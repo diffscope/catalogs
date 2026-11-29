@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: Team OpenVPI
+# SPDX-License-Identifier: Apache-2.0
+
+name: Sign and Notarize macOS Software
+description: Sign macOS code or a distribution container, or notarize a signed artifact and staple its ticket.
+
+inputs:
+  operation:
+    description: Operation to perform (sign or notarize). Sign code before creating its distribution container.
+    required: true
+  path:
+    description: Path to a Mach-O file, bundle, staging directory, DMG, or flat PKG. Notarize also accepts ZIP.
+    required: true
+  certificate-base64:
+    description: Base64 PKCS#12 signing identity. Use Developer ID Installer for PKG and Developer ID Application for other signing.
+  certificate-password:
+    description: Password for the PKCS#12 identity.
+  identity:
+    description: Full Developer ID identity name if the PKCS#12 contains multiple identities of the required type.
+  entitlements-map:
+    description: JSON object mapping code paths relative to path to workspace-relative or absolute entitlement plist paths. Use "." for path itself.
+    default: '{}'
+  notary-key:
+    description: Contents of the App Store Connect team API private key (.p8).
+  notary-key-id:
+    description: App Store Connect team API key ID.
+  notary-issuer-id:
+    description: App Store Connect API issuer ID.
+  staple:
+    description: Staple and validate the ticket on an app-style bundle, DMG, or flat PKG after notarization.
+    default: 'true'
+
+outputs:
+  submission-id:
+    description: Apple notarization submission ID.
+    value: ${{ steps.distribute.outputs.submission-id }}
+
+runs:
+  using: composite
+  steps:
+    - name: Sign or notarize macOS software
+      id: distribute
+      shell: bash
+      env:
+        MACOS_OPERATION: ${{ inputs.operation }}
+        MACOS_ARTIFACT: ${{ inputs.path }}
+        MACOS_CERTIFICATE_BASE64: ${{ inputs.certificate-base64 }}
+        MACOS_CERTIFICATE_PASSWORD: ${{ inputs.certificate-password }}
+        MACOS_IDENTITY: ${{ inputs.identity }}
+        MACOS_ENTITLEMENTS_MAP: ${{ inputs.entitlements-map }}
+        MACOS_NOTARY_KEY: ${{ inputs.notary-key }}
+        MACOS_NOTARY_KEY_ID: ${{ inputs.notary-key-id }}
+        MACOS_NOTARY_ISSUER_ID: ${{ inputs.notary-issuer-id }}
+        MACOS_STAPLE: ${{ inputs.staple }}
+      run: /usr/bin/python3 "$GITHUB_ACTION_PATH/distribute.py"
