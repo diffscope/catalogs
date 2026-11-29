@@ -3,11 +3,13 @@
 
 import base64
 import binascii
+import hashlib
 import json
 import os
 import plistlib
 import re
 import secrets
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -28,6 +30,7 @@ FAT_ARCH_FORMAT = {
     b"\xbe\xba\xfe\xca": ("little", 4),
     b"\xbf\xba\xfe\xca": ("little", 8),
 }
+DEVELOPER_ID_INTERMEDIATES = ("DeveloperIDCA.cer", "DeveloperIDG2CA.cer")
 
 
 def required(name):
@@ -41,6 +44,7 @@ def run(*arguments, private=False):
     result = subprocess.run(arguments, capture_output=private)
     if result.returncode:
         raise ValueError(f"{Path(arguments[0]).name} {arguments[1]} failed with status {result.returncode}.")
+    return result
 
 
 def thin_file_type(header):
@@ -181,6 +185,43 @@ def write_private_file(path, data):
         output.write(data)
 
 
+def signing_identities(keychain, identity_type, identity, policy, *, valid_only):
+    options = ["-v"] if valid_only else []
+    result = run("/usr/bin/security", "find-identity", "-p", policy, *options, keychain, private=True)
+    entries = re.findall(r'^\s*\d+\)\s+([0-9A-Fa-f]{40})\s+"([^\r\n]+)"', result.stdout.decode(), re.M)
+    return [
+        (fingerprint, name) for fingerprint, name in entries
+        if name == identity or (identity == identity_type and name.startswith(identity_type + ": "))
+    ]
+
+
+def resolve_signing_identity(keychain, identity_type, identity, temporary):
+    installer = identity_type == "Developer ID Installer"
+    policy = "basic" if installer else "codesigning"
+    matches = signing_identities(keychain, identity_type, identity, policy, valid_only=True)
+    if not matches:
+        if not signing_identities(keychain, identity_type, identity, policy, valid_only=False):
+            raise ValueError(f"No {identity_type} identity matched in the imported PKCS#12. "
+                             "Export the matching certificate and private key together.")
+        installed = run("/usr/bin/security", "find-certificate", "-a", "-Z", keychain, private=True)
+        print("Checking the Apple Developer ID intermediate certificate chain.", flush=True)
+        for filename in DEVELOPER_ID_INTERMEDIATES:
+            certificate = temporary / filename
+            run("/usr/bin/curl", "--fail", "--silent", "--show-error", "--max-time", "30",
+                "--output", certificate, f"https://www.apple.com/certificateauthority/{filename}")
+            fingerprint = hashlib.sha256(certificate.read_bytes()).hexdigest().upper().encode()
+            if fingerprint not in installed.stdout:
+                run("/usr/bin/security", "add-certificates", "-k", keychain, certificate)
+        matches = signing_identities(keychain, identity_type, identity, policy, valid_only=True)
+        if not matches:
+            raise ValueError(f"No valid {identity_type} identity was available after installing the Apple "
+                             "intermediate certificates. Check the certificate validity and trust chain.")
+    if len(matches) > 1:
+        raise ValueError(f"Multiple {identity_type} identities matched. Export the intended identity alone.")
+    fingerprint, name = matches[0]
+    return name if installer else fingerprint
+
+
 def sign(path, temporary):
     suffix = path.suffix.lower() if path.is_file() else ""
     installer = suffix == ".pkg"
@@ -212,6 +253,11 @@ def sign(path, temporary):
         certificate.unlink()
         run("/usr/bin/security", "set-key-partition-list", "-S", "apple-tool:,apple:", "-s",
             "-k", keychain_password, keychain, private=True)
+        search_list = run("/usr/bin/security", "list-keychains", "-d", "user", private=True)
+        keychains = shlex.split(search_list.stdout.decode())
+        if all(Path(chain).resolve() != keychain.resolve() for chain in keychains):
+            run("/usr/bin/security", "list-keychains", "-d", "user", "-s", keychain, *keychains, private=True)
+        identity = resolve_signing_identity(keychain, identity_type, identity, temporary)
         if installer:
             with TemporaryDirectory(prefix=".signed-pkg-", dir=path.parent) as output_directory:
                 signed = Path(output_directory) / path.name
