@@ -1,0 +1,121 @@
+{
+    "$schema": "https://catalogs.diffscope.org/schema/v1/version.schema.json",
+    "channel": "nightly",
+    "version": "0.1.0-nightly.20261130.1",
+    "date": "2026-11-30T03:16:05Z",
+    "source": {
+        "commit": "b9b49d823d68d67a950a7271f9542346dc3067f0",
+        "tag": "v0.1.0-nightly.20261130.1"
+    },
+    "releaseNotes": "https://github.com/diffscope/diffscope-bridge/releases/tag/v0.1.0-nightly.20261130.1",
+    "artifacts": [
+        {
+            "platform": "windows",
+            "arch": "amd64",
+            "format": "exe",
+            "variant": "installer",
+            "url": "https://github.com/diffscope/diffscope-bridge/releases/download/v0.1.0-nightly.20261130.1/DiffScopeBridge_nightly_0_1_0_nightly_20261130_1_Windows_amd64_installer.exe",
+            "size": 6691762,
+            "sha256": "0652d3fabf23c34383bcb425b05c2768b9a75a239f7ee18443b4a9a234315780"
+        },
+        {
+            "platform": "windows",
+            "arch": "amd64",
+            "format": "7z",
+            "variant": "vst3",
+            "url": "https://github.com/diffscope/diffscope-bridge/releases/download/v0.1.0-nightly.20261130.1/DiffScopeBridge_nightly_0_1_0_nightly_20261130_1_Windows_amd64_vst3.7z",
+            "size": 3686787,
+            "sha256": "563209468b85cc3047eea92197c1953e0ab4e54ca515fc2d1593c699a7dd5fa9"
+        },
+        {
+            "platform": "windows",
+            "arch": "amd64",
+            "format": "7z",
+            "variant": "lv2",
+            "url": "https://github.com/diffscope/diffscope-bridge/releases/download/v0.1.0-nightly.20261130.1/DiffScopeBridge_nightly_0_1_0_nightly_20261130_1_Windows_amd64_lv2.7z",
+            "size": 3189648,
+            "sha256": "b7c25539427e41ca83bcd44701a94db2be723c65949852df2b5021b7e07298b6"
+        },
+        {
+            "platform": "windows",
+            "arch": "amd64",
+            "format": "7z",
+            "variant": "debug_symbols",
+            "url": "https://github.com/diffscope/diffscope-bridge/releases/download/v0.1.0-nightly.20261130.1/DiffScopeBridge_nightly_0_1_0_nightly_20261130_1_Windows_amd64_debug_symbols.7z",
+            "size": 24763369,
+            "sha256": "49ececb582fad8b8a71eadc8702b213c9db53377bf2e313084aef42b3ed41f71"
+        },
+        {
+            "platform": "linux",
+            "arch": "amd64",
+            "format": "tar.xz",
+            "variant": "vst3",
+            "url": "https://github.com/diffscope/diffscope-bridge/releases/download/v0.1.0-nightly.20261130.1/DiffScopeBridge_nightly_0_1_0_nightly_20261130_1_Linux_amd64_vst3.tar.xz",
+            "size": 4743456,
+            "sha256": "f81a63374b45ac346977619aa16bf649e224640f32e58b6ad1086f542372f73b"
+        },
+        {
+            "platform": "linux",
+            "arch": "amd64",
+            "format": "tar.xz",
+            "variant": "lv2",
+            "url": "https://github.com/diffscope/diffscope-bridge/releases/download/v0.1.0-nightly.20261130.1/DiffScopeBridge_nightly_0_1_0_nightly_20261130_1_Linux_amd64_lv2.tar.xz",
+            "size": 4594944,
+            "sha256": "b56e3791df65cffa068f271292cf0caa239a25b48aab063e8ef7bd692dce2abf"
+        },
+        {
+            "platform": "linux",
+            "arch": "amd64",
+            "format": "7z",
+            "variant": "debug_symbols",
+            "url": "https://github.com/diffscope/diffscope-bridge/releases/download/v0.1.0-nightly.20261130.1/DiffScopeBridge_nightly_0_1_0_nightly_20261130_1_Linux_amd64_debug_symbols.7z",
+            "size": 35152302,
+            "sha256": "6f1bb97b3314844626eb8500fd89f45a516412bc501c6aa5b5a653ea6c133c49"
+        },
+        {
+            "platform": "macos",
+            "arch": "arm64",
+            "format": "pkg",
+            "variant": "installer",
+            "url": "https://github.com/diffscope/diffscope-bridge/releases/download/v0.1.0-nightly.20261130.1/DiffScopeBridge_nightly_0_1_0_nightly_20261130_1_macOS_arm64_installer.pkg",
+            "size": 13395395,
+            "sha256": "1d02a3709f27ae161a69368087fa9a0f341a2974c3fe3a16cb3fc2da224685d6"
+        },
+        {
+            "platform": "macos",
+            "arch": "arm64",
+            "format": "tar.xz",
+            "variant": "vst3",
+            "url": "https://github.com/diffscope/diffscope-bridge/releases/download/v0.1.0-nightly.20261130.1/DiffScopeBridge_nightly_0_1_0_nightly_20261130_1_macOS_arm64_vst3.tar.xz",
+            "size": 3198244,
+            "sha256": "bf9086246e41a6f053d086d745d2a767ef0d6dc460ba3495de2f9608a26a3939"
+        },
+        {
+            "platform": "macos",
+            "arch": "arm64",
+            "format": "tar.xz",
+            "variant": "lv2",
+            "url": "https://github.com/diffscope/diffscope-bridge/releases/download/v0.1.0-nightly.20261130.1/DiffScopeBridge_nightly_0_1_0_nightly_20261130_1_macOS_arm64_lv2.tar.xz",
+            "size": 3091424,
+            "sha256": "79fd189db49ba5a1a9422ad11a474eed54acf1ecbe69ba6f3fe25e39c0c77016"
+        },
+        {
+            "platform": "macos",
+            "arch": "arm64",
+            "format": "tar.xz",
+            "variant": "au",
+            "url": "https://github.com/diffscope/diffscope-bridge/releases/download/v0.1.0-nightly.20261130.1/DiffScopeBridge_nightly_0_1_0_nightly_20261130_1_macOS_arm64_au.tar.xz",
+            "size": 3130136,
+            "sha256": "549205669a655a3bc8277a1e68f3f095384ff6484e078fa17243953dd21d816d"
+        },
+        {
+            "platform": "macos",
+            "arch": "arm64",
+            "format": "7z",
+            "variant": "debug_symbols",
+            "url": "https://github.com/diffscope/diffscope-bridge/releases/download/v0.1.0-nightly.20261130.1/DiffScopeBridge_nightly_0_1_0_nightly_20261130_1_macOS_arm64_debug_symbols.7z",
+            "size": 32009186,
+            "sha256": "573a3cfffeb6901744f46a858658ac51651c1baa8d3acee917285e3fff9bfb4a"
+        }
+    ]
+}
