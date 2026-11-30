@@ -1,0 +1,85 @@
+{
+    "$schema": "https://catalogs.diffscope.org/schema/v1/version.schema.json",
+    "channel": "nightly",
+    "version": "0.2.0-nightly.20261130.1",
+    "date": "2026-11-30T03:52:02Z",
+    "source": {
+        "commit": "e19696de6b800e5e5aa1e3dd6b0e3913c7cff6f2",
+        "tag": "v0.2.0-nightly.20261130.1"
+    },
+    "releaseNotes": "https://github.com/diffscope/diffscope-project/releases/tag/v0.2.0-nightly.20261130.1",
+    "artifacts": [
+        {
+            "platform": "windows",
+            "arch": "amd64",
+            "format": "exe",
+            "variant": "installer",
+            "url": "https://github.com/diffscope/diffscope-project/releases/download/v0.2.0-nightly.20261130.1/DiffScope_nightly_0_2_0_nightly_20261130_1_Windows_amd64_installer.exe",
+            "size": 75664815,
+            "sha256": "aa4845a6231d053687c19f0fa75d0c9f5f239e84e12e06bb32d0b1401057f85e"
+        },
+        {
+            "platform": "windows",
+            "arch": "amd64",
+            "format": "7z",
+            "variant": "portable",
+            "url": "https://github.com/diffscope/diffscope-project/releases/download/v0.2.0-nightly.20261130.1/DiffScope_nightly_0_2_0_nightly_20261130_1_Windows_amd64_portable.7z",
+            "size": 73226868,
+            "sha256": "8516b81c39573dd80308b7e40aa95c4cfb31fd1045d7efb6299cd6afd59e9810"
+        },
+        {
+            "platform": "windows",
+            "arch": "amd64",
+            "format": "7z",
+            "variant": "debug_symbols",
+            "url": "https://github.com/diffscope/diffscope-project/releases/download/v0.2.0-nightly.20261130.1/DiffScope_nightly_0_2_0_nightly_20261130_1_Windows_amd64_debug_symbols.7z",
+            "size": 159071091,
+            "sha256": "4f6db9940415bf0d7bdcee92a1e6666c9e3aa8c7df21535b23334e58fb74c468"
+        },
+        {
+            "platform": "linux",
+            "arch": "amd64",
+            "format": "appimage",
+            "variant": "appimage",
+            "url": "https://github.com/diffscope/diffscope-project/releases/download/v0.2.0-nightly.20261130.1/DiffScope_nightly_0_2_0_nightly_20261130_1_Linux_amd64_appimage.AppImage",
+            "size": 109644280,
+            "sha256": "8c5807ac1c1e382dcf00d6619312be9384c62a15d3e7a52e8a76bac8a6ae7760"
+        },
+        {
+            "platform": "linux",
+            "arch": "amd64",
+            "format": "tar.xz",
+            "variant": "portable",
+            "url": "https://github.com/diffscope/diffscope-project/releases/download/v0.2.0-nightly.20261130.1/DiffScope_nightly_0_2_0_nightly_20261130_1_Linux_amd64_portable.tar.xz",
+            "size": 82300812,
+            "sha256": "21d6657c197cfefd43f62ad08ae2263343241d9c3be2c1cdd9c9f59a41635c21"
+        },
+        {
+            "platform": "linux",
+            "arch": "amd64",
+            "format": "7z",
+            "variant": "debug_symbols",
+            "url": "https://github.com/diffscope/diffscope-project/releases/download/v0.2.0-nightly.20261130.1/DiffScope_nightly_0_2_0_nightly_20261130_1_Linux_amd64_debug_symbols.7z",
+            "size": 243472065,
+            "sha256": "dbd8fc6f09fce06f8a0b45bb21f645b0d64fa164b10884889fe1b80a0c74d63e"
+        },
+        {
+            "platform": "macos",
+            "arch": "arm64",
+            "format": "dmg",
+            "variant": "",
+            "url": "https://github.com/diffscope/diffscope-project/releases/download/v0.2.0-nightly.20261130.1/DiffScope_nightly_0_2_0_nightly_20261130_1_macOS_arm64.dmg",
+            "size": 85966045,
+            "sha256": "383ce497788006453345bbf75788e75b4f35e5603efce65b9baa3eb8808bb37e"
+        },
+        {
+            "platform": "macos",
+            "arch": "arm64",
+            "format": "7z",
+            "variant": "debug_symbols",
+            "url": "https://github.com/diffscope/diffscope-project/releases/download/v0.2.0-nightly.20261130.1/DiffScope_nightly_0_2_0_nightly_20261130_1_macOS_arm64_debug_symbols.7z",
+            "size": 81658990,
+            "sha256": "67b8197dc6cdf17a656a9ac948099cdaaa82fb050805c7a3e46c372c80f2167e"
+        }
+    ]
+}
