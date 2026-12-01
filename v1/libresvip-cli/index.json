@@ -3,6 +3,10 @@
     "stable": {
         "versions": [
             {
+                "version": "2.9.3",
+                "manifest": "stable/2.9.3.json"
+            },
+            {
                 "version": "2.9.2",
                 "manifest": "stable/2.9.2.json"
             },
