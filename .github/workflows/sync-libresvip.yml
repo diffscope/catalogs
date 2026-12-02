@@ -34,7 +34,11 @@ jobs:
           if ($all.Count -eq 0) { Write-Error 'No matching release found upstream'; exit 1 }
           $index = Get-Content 'v1/libresvip-cli/index.json' -Raw | ConvertFrom-Json
           $current = ($index.stable.versions | ForEach-Object { [version]$_.version } | Measure-Object -Maximum).Maximum
-          $new = @($all | Where-Object { [version]$_ -gt $current } | Sort-Object { [version]$_ } -Descending)
+          if ($null -eq $current) {
+            $new = @($all | Sort-Object { [version]$_ } -Descending | Select-Object -First 1)
+          } else {
+            $new = @($all | Where-Object { [version]$_ -gt $current } | Sort-Object { [version]$_ } -Descending)
+          }
           if ($new.Count -gt 0) {
             "versions=$($new | ConvertTo-Json -Compress -AsArray)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
             Write-Host "New versions found: $($new -join ', ') (current: $current)"
