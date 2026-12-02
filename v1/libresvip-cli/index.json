@@ -1,7 +1,12 @@
 {
     "$schema": "https://catalogs.diffscope.org/schema/v1/index.schema.json",
     "stable": {
-        "versions": []
+        "versions": [
+            {
+                "version": "2.9.3",
+                "manifest": "stable/2.9.3.json"
+            }
+        ]
     },
     "beta": {
         "versions": []

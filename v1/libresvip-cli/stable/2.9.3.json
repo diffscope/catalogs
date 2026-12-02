@@ -1,0 +1,76 @@
+{
+    "$schema": "https://catalogs.diffscope.org/schema/v1/version.schema.json",
+    "channel": "stable",
+    "version": "2.9.3",
+    "date": "2026-12-02T01:36:23Z",
+    "source": {
+        "commit": "70cf0f0744d0813c222a97a1189d9d3b2eb63128",
+        "tag": "v2.9.3"
+    },
+    "releaseNotes": "https://github.com/SoulMelody/LibreSVIP/releases/tag/v2.9.3",
+    "artifacts": [
+        {
+            "platform": "windows",
+            "arch": "amd64",
+            "format": "zip",
+            "variant": "portable",
+            "url": "https://github.com/SoulMelody/LibreSVIP/releases/download/v2.9.3/LibreSVIP-CLI-2.9.3.win-amd64.zip",
+            "size": 40914050,
+            "sha256": "37267b8e165d25c4d5093405fd4f34231783b70556f533db7895dd786c8b87f7"
+        },
+        {
+            "platform": "windows",
+            "arch": "arm64",
+            "format": "zip",
+            "variant": "portable",
+            "url": "https://github.com/SoulMelody/LibreSVIP/releases/download/v2.9.3/LibreSVIP-CLI-2.9.3.win-arm64.zip",
+            "size": 36410462,
+            "sha256": "b273dc7c50bd43c6d0da662bdc055d2093896a3e095b9bd586a8f1a06abc27c2"
+        },
+        {
+            "platform": "windows",
+            "arch": "x86",
+            "format": "zip",
+            "variant": "portable",
+            "url": "https://github.com/SoulMelody/LibreSVIP/releases/download/v2.9.3/LibreSVIP-CLI-2.9.3.win-x86.zip",
+            "size": 36949917,
+            "sha256": "5a23615c035b24fac0b3ef099407a11cf0f2b8005fa3a304a7ad15824ce5a870"
+        },
+        {
+            "platform": "linux",
+            "arch": "amd64",
+            "format": "tar.gz",
+            "variant": "portable",
+            "url": "https://github.com/SoulMelody/LibreSVIP/releases/download/v2.9.3/LibreSVIP-CLI-2.9.3.linux-x86_64.tar.gz",
+            "size": 44780216,
+            "sha256": "eca7c1aefb2c1d40c7183508299dd05c60346600b2748fa47b446793a8bb0d23"
+        },
+        {
+            "platform": "linux",
+            "arch": "arm64",
+            "format": "tar.gz",
+            "variant": "portable",
+            "url": "https://github.com/SoulMelody/LibreSVIP/releases/download/v2.9.3/LibreSVIP-CLI-2.9.3.linux-aarch64.tar.gz",
+            "size": 51469803,
+            "sha256": "1dcb67f66143afe7db8807fe6541f496090dd27209921a022fb4baac6a723a3d"
+        },
+        {
+            "platform": "macos",
+            "arch": "amd64",
+            "format": "tar.gz",
+            "variant": "portable",
+            "url": "https://github.com/SoulMelody/LibreSVIP/releases/download/v2.9.3/LibreSVIP-CLI-2.9.3.macos-x86_64.tar.gz",
+            "size": 41728870,
+            "sha256": "749acd68f61e4ca1273cc1fb5dc55ce7c8ecc8e97839907e245cccd2bcc09533"
+        },
+        {
+            "platform": "macos",
+            "arch": "arm64",
+            "format": "tar.gz",
+            "variant": "portable",
+            "url": "https://github.com/SoulMelody/LibreSVIP/releases/download/v2.9.3/LibreSVIP-CLI-2.9.3.macos-arm64.tar.gz",
+            "size": 38665399,
+            "sha256": "e023af8c46e071aa2a2481ebce21c72728393b25a8e7814348975c7b16db25c5"
+        }
+    ]
+}
