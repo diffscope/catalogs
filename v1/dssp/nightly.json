@@ -3,6 +3,10 @@
     "nightly": {
         "versions": [
             {
+                "version": "0.1.0-nightly.20261207.1",
+                "manifest": "nightly/0.1.0-nightly.20261207.1.json"
+            },
+            {
                 "version": "0.1.0-nightly.20261202.1",
                 "manifest": "nightly/0.1.0-nightly.20261202.1.json"
             },

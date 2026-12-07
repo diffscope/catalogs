@@ -1,0 +1,67 @@
+{
+    "$schema": "https://catalogs.diffscope.org/schema/v1/version.schema.json",
+    "channel": "nightly",
+    "version": "0.1.0-nightly.20261207.1",
+    "date": "2026-12-07T03:03:54Z",
+    "source": {
+        "commit": "073c4f6b8db9f6db10521fb4b8204d5baf450ad7",
+        "tag": "v0.1.0-nightly.20261207.1"
+    },
+    "releaseNotes": "https://github.com/diffscope/diffsinger-synthesis-program/releases/tag/v0.1.0-nightly.20261207.1",
+    "artifacts": [
+        {
+            "platform": "windows",
+            "arch": "amd64",
+            "format": "zip",
+            "variant": "portable",
+            "url": "https://github.com/diffscope/diffsinger-synthesis-program/releases/download/v0.1.0-nightly.20261207.1/dssp_nightly_0_1_0_nightly_20261207_1_Windows_amd64_portable.zip",
+            "size": 39671802,
+            "sha256": "8d07be363bd16136da8402b74ca74f58c784858b1e3a5d98c1b442ec0a1151e9"
+        },
+        {
+            "platform": "windows",
+            "arch": "amd64",
+            "format": "zip",
+            "variant": "debug_symbols",
+            "url": "https://github.com/diffscope/diffsinger-synthesis-program/releases/download/v0.1.0-nightly.20261207.1/dssp_nightly_0_1_0_nightly_20261207_1_Windows_amd64_debug_symbols.zip",
+            "size": 64718243,
+            "sha256": "755f9d2649f369ce70404294aadb2105fed576dfa551c59a1ed59d86632973d7"
+        },
+        {
+            "platform": "macos",
+            "arch": "arm64",
+            "format": "tar.xz",
+            "variant": "portable",
+            "url": "https://github.com/diffscope/diffsinger-synthesis-program/releases/download/v0.1.0-nightly.20261207.1/dssp_nightly_0_1_0_nightly_20261207_1_macOS_arm64_portable.tar.xz",
+            "size": 22505716,
+            "sha256": "8201fbd0a1b53912032c249232333983aa11314f24ae1015eb5a1210f4352da5"
+        },
+        {
+            "platform": "macos",
+            "arch": "arm64",
+            "format": "tar.xz",
+            "variant": "debug_symbols",
+            "url": "https://github.com/diffscope/diffsinger-synthesis-program/releases/download/v0.1.0-nightly.20261207.1/dssp_nightly_0_1_0_nightly_20261207_1_macOS_arm64_debug_symbols.tar.xz",
+            "size": 10991092,
+            "sha256": "3df0be78c44a68619ec9d13526a1d369adc88dfdeecd91db434f55bf9f3ba35e"
+        },
+        {
+            "platform": "linux",
+            "arch": "amd64",
+            "format": "tar.xz",
+            "variant": "portable",
+            "url": "https://github.com/diffscope/diffsinger-synthesis-program/releases/download/v0.1.0-nightly.20261207.1/dssp_nightly_0_1_0_nightly_20261207_1_Linux_amd64_portable.tar.xz",
+            "size": 24345116,
+            "sha256": "f82697a55abf1c91ca28b01f5ce5403fd02bbd656c7194370b9867d409f67663"
+        },
+        {
+            "platform": "linux",
+            "arch": "amd64",
+            "format": "tar.xz",
+            "variant": "debug_symbols",
+            "url": "https://github.com/diffscope/diffsinger-synthesis-program/releases/download/v0.1.0-nightly.20261207.1/dssp_nightly_0_1_0_nightly_20261207_1_Linux_amd64_debug_symbols.tar.xz",
+            "size": 86592204,
+            "sha256": "78db45cc5437690b61aa934742f2f8baacd7f0910df42ef411c3e0ad4d3abeb1"
+        }
+    ]
+}
