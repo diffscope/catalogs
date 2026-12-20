@@ -27,8 +27,13 @@ jobs:
 
       - name: Check upstream release
         id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          $headers = @{ 'User-Agent' = 'SyncLibreSVIP' }
+          $headers = @{
+            'User-Agent' = 'SyncLibreSVIP'
+            Authorization = "Bearer $env:GH_TOKEN"
+          }
           $releases = Invoke-RestMethod -Headers $headers -Uri 'https://api.github.com/repos/SoulMelody/LibreSVIP/releases?per_page=100'
           $all = @($releases | Where-Object { -not $_.draft -and -not $_.prerelease -and $_.tag_name -match '^v\d+\.\d+\.\d+$' } | ForEach-Object { $_.tag_name -replace '^v', '' })
           if ($all.Count -eq 0) { Write-Error 'No matching release found upstream'; exit 1 }
