@@ -24,10 +24,25 @@ module.exports = async function dispatch({ github, core }) {
     if (!data?.workflow_run_id) throw new Error('The dispatch API did not return a catalogs workflow run ID');
     core.notice('Catalogs update: ' + data.html_url);
     await core.summary.addLink('Catalogs update', data.html_url).write();
+    const visibilityDeadline = Date.now() + 60_000;
+    let seenRun = false;
     while (Date.now() < deadline) {
-        const { data: run } = await github.rest.actions.getWorkflowRun({
-            owner, repo, run_id: data.workflow_run_id
-        });
+        let run;
+        try {
+            ({ data: run } = await github.rest.actions.getWorkflowRun({
+                owner, repo, run_id: data.workflow_run_id
+            }));
+            seenRun = true;
+        } catch (error) {
+            // A newly dispatched run can briefly return 404 before it is visible.
+            // Retry only the initial lookup, never the dispatch itself.
+            const retryAt = Date.now() + 5_000;
+            if (seenRun || error.status !== 404 || retryAt > visibilityDeadline || retryAt >= deadline) {
+                throw error;
+            }
+            await new Promise(resolve => setTimeout(resolve, 5_000));
+            continue;
+        }
         if (run.status === 'completed') {
             if (run.conclusion !== 'success') {
                 throw new Error('Catalogs update finished with ' + run.conclusion + ': ' + run.html_url);
